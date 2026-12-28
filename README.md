@@ -1,6 +1,6 @@
 # GitHub Contributions Status
 
-See your GitHub contributions in the Omarchy bar. The three numbers run from **two days ago** to **yesterday** to **today**. Click for a rolling 30-day calendar and total. Right-click to refresh.
+See your GitHub contributions in the Omarchy bar. The three numbers run from **two days ago** to **yesterday** to **today**. Click for a rolling 30-day calendar and total. Use **Refresh** in the calendar or right-click the bar widget to update the counts.
 
 ![Omarchy widget showing 5, 12 and 7 contributions above a 30-day calendar with a total of 128](preview.png)
 
@@ -44,6 +44,8 @@ For installations managed by Omarchy, check the plugin directory for local edits
 ```sh
 omarchy plugin update andrei.github-contributions
 ```
+
+If the old calendar still appears after updating, run `omarchy restart shell` to reload the widget.
 
 ```sh
 omarchy plugin remove andrei.github-contributions

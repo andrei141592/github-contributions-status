@@ -1,10 +1,11 @@
 {
   "hint": "GitHub · Two days ago / Yesterday / Today\nClick for the last 30 days · Right-click to refresh",
   "title": "GitHub contributions",
+  "refresh": "Refresh",
   "total": "30-day total",
   "loading": "Loading…",
   "missing": "Install GitHub CLI (gh).",
   "auth": "Sign in with gh auth login.",
   "failed": "Could not refresh data.",
-  "retry": "Right-click the widget to retry."
+  "retry": "Click Refresh to retry."
 }

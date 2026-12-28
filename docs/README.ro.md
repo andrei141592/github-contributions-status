@@ -2,7 +2,7 @@
 
 Ghid pentru dezvoltare dintr-o clonă locală. Pentru instalarea standard vezi [README](../README.md). Alege o singură metodă.
 
-În bara Omarchy, pictograma GitHub precedă contribuțiile de alaltăieri, ieri și azi. Clic stânga deschide ultimele 30 de zile, inclusiv azi. Fiecare celulă arată data sus și numărul de contribuții jos. Conturul marchează azi, iar intensitatea culorii crește cu numărul de contribuții. Clic dreapta actualizează datele.
+În bara Omarchy, pictograma GitHub precedă contribuțiile de alaltăieri, ieri și azi. Clic stânga deschide ultimele 30 de zile, inclusiv azi. Fiecare celulă arată data sus și numărul de contribuții jos. Conturul marchează azi, iar intensitatea culorii crește cu numărul de contribuții. Butonul **Actualizează** din calendar sau clic dreapta pe indicator actualizează datele.
 
 ## Instalare locală
 

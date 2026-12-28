@@ -1,10 +1,11 @@
 {
   "hint": "GitHub · Alaltăieri / Ieri / Azi\nClic pentru ultimele 30 de zile · Clic dreapta pentru actualizare",
   "title": "Contribuții GitHub",
+  "refresh": "Actualizează",
   "total": "Total în 30 de zile",
   "loading": "Se încarcă…",
   "missing": "Instalează GitHub CLI (gh).",
   "auth": "Autentifică-te cu gh auth login.",
   "failed": "Nu am putut actualiza datele.",
-  "retry": "Clic dreapta pe indicator pentru a reîncerca."
+  "retry": "Apasă pe Actualizează pentru a reîncerca."
 }

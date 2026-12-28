@@ -17,6 +17,10 @@ BarWidget {
   readonly property int peak: days.reduce((max, d) => Math.max(max, d.count), 1)
   readonly property string script: decodeURIComponent(Qt.resolvedUrl("contributions.py").toString().replace(/^file:\/\//, ""))
 
+  function open() {
+    popupOpen = true
+    if (!days.length) refresh()
+  }
   function close() { popupOpen = false }
   function dateAt(i) { return new Date(days[i].date + "T12:00:00") }
   function number(n) { return C.I18n.formatNumber(n) }
@@ -50,6 +54,12 @@ BarWidget {
   }
   Component.onCompleted: if (setting("autoRefresh", true)) refresh()
 
+  C.ShellIpc {
+    target: root.moduleName
+    function open(): void { root.open() }
+    function close(): void { root.close() }
+  }
+
   WidgetButton {
     id: button
     anchors.fill: parent
@@ -60,8 +70,8 @@ BarWidget {
     onPressed: function(mouseButton) {
       if (mouseButton === Qt.RightButton) root.refresh()
       else if (mouseButton === Qt.LeftButton) {
-        root.popupOpen = !root.popupOpen
-        if (root.popupOpen && !root.days.length) root.refresh()
+        if (root.popupOpen) root.close()
+        else root.open()
       }
     }
   }
@@ -86,10 +96,33 @@ BarWidget {
       id: column
       width: parent.width
       spacing: Style.space(10)
-      LabelText {
-        text: strings.t("title")
-        font.bold: true
-        font.pixelSize: Style.font.subtitle
+      Item {
+        width: parent.width
+        implicitHeight: Math.max(title.implicitHeight, refreshButton.implicitHeight)
+        LabelText {
+          id: title
+          anchors.left: parent.left
+          anchors.right: refreshButton.left
+          anchors.rightMargin: Style.space(6)
+          anchors.verticalCenter: parent.verticalCenter
+          elide: Text.ElideRight
+          text: strings.t("title")
+          font.bold: true
+          font.pixelSize: Style.font.subtitle
+        }
+        Button {
+          id: refreshButton
+          anchors.right: parent.right
+          anchors.verticalCenter: parent.verticalCenter
+          bordered: true
+          focusable: true
+          iconText: "󰑐"
+          iconSpinning: request.running
+          text: strings.t("refresh")
+          enabled: !request.running
+          opacity: enabled ? 1 : 0.65
+          onClicked: root.refresh()
+        }
       }
       LabelText {
         visible: root.days.length > 0
