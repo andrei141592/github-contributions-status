@@ -1,0 +1,7 @@
+__pycache__/
+*.py[cod]
+.env
+.env.*
+.venv/
+PROJECT_STATE.md
+PROJECT_HISTORY.md

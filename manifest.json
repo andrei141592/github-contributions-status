@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "andrei.github-contributions",
+  "name": "GitHub Contributions",
+  "version": "0.1.0",
+  "author": "Andrei",
+  "license": "MIT",
+  "description": "Three daily GitHub counts and a rolling 30-day calendar.",
+  "kinds": ["bar-widget"],
+  "entryPoints": {"barWidget": "BarWidget.qml"},
+  "barWidget": {
+    "displayName": "GitHub Contributions",
+    "category": "Tools",
+    "description": "Show GitHub contributions for the active gh account.",
+    "allowMultiple": false,
+    "defaultSection": "centerEnd",
+    "defaults": {"autoRefresh": true}
+  }
+}
